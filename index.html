@@ -453,9 +453,57 @@
       nav.open { display: flex; }
       .menu-btn { display: block; }
     }
+
+/* ===== 3D + effects ===== */
+section[id]{scroll-margin-top:62px}
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),#fbbf24);transform-origin:left;transform:scaleX(0);z-index:60}
+.hero{min-height:calc(100svh - 62px)}
+.hero h1 span{background:linear-gradient(90deg,#f97316,#fbbf24,#f97316);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;display:inline-block}
+@keyframes shine{to{background-position:200% center}}
+#typed{color:var(--text);font-weight:700;min-height:1.6em;margin-bottom:8px}
+#typed::after{content:"|";color:var(--accent);animation:blink .8s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-img-wrap{perspective:900px}
+.orbit{position:relative;display:grid;place-items:center;width:340px;height:340px;transform-style:preserve-3d;transition:transform .2s ease-out}
+.orbit .hero-img{animation:float 5s ease-in-out infinite;background:var(--card)}
+.ring{position:absolute;inset:8px;border:2px solid rgba(249,115,22,.55);border-radius:50%;animation:spin 9s linear infinite;pointer-events:none}
+.ring::before{content:"";position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#fbbf24;box-shadow:0 0 18px 4px var(--accent)}
+.ring.two{animation:spin2 13s linear infinite reverse;border-style:dashed}
+@keyframes spin{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes spin2{from{transform:rotateY(70deg) rotateZ(0)}to{transform:rotateY(70deg) rotateZ(360deg)}}
+@keyframes float{50%{translate:0 -14px}}
+.card,.stat-card{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .2s,box-shadow .3s,opacity .7s,translate .7s}
+.card:hover,.stat-card:hover{box-shadow:0 18px 40px rgba(249,115,22,.18)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(249,115,22,.16),transparent 70%)}
+.tilt:hover::after{opacity:1}
+.timeline-item.card{position:relative}
+.timeline-item.tilt::after{display:none}
+.pill{transition:transform .2s,border-color .2s}
+.pill:hover{transform:translateY(-3px) scale(1.06);border-color:var(--accent)}
+.reveal{opacity:0;translate:0 36px}
+.reveal.show{opacity:1;translate:0 0}
+.projects-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.skills-grid{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.cert-grid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.contact-grid>*{min-width:0}
+@media(max-width:900px){nav{gap:14px}}
+@media(max-width:780px){
+ input,textarea{font-size:16px}
+ .hero{min-height:0;padding-top:28px;text-align:center}
+ .hero-img-wrap{justify-content:center}
+ .hero p{margin-inline:auto}
+ .social-row,.btn-row{justify-content:center;flex-wrap:wrap}
+ .orbit{width:230px;height:230px}
+ .container{padding-top:48px;padding-bottom:48px}
+}
+@media(max-width:420px){.stats-row{gap:8px}.stat-card{padding:12px 6px}.project-actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div id="progress"></div>
 
   <!-- Header -->
   <header>
@@ -481,6 +529,7 @@
     <div>
       <div class="eyebrow">Welcome to my portfolio</div>
       <h1>Hi, I'm <span>Sabari Meiyappan M</span></h1>
+      <div id="typed"></div>
       <p>Integrated M.Tech CSE (Data Science) student at VIT Vellore. Passionate about building practical web products, data-driven solutions, and AI-powered tools like <strong>NEET Mastery</strong>.</p>
       <div class="social-row">
         <span class="social-label">Connect</span>
@@ -494,7 +543,7 @@
       </div>
     </div>
     <div class="hero-img-wrap">
-      <img src="profile.jpg" alt="Sabari Meiyappan M" class="hero-img" />
+      <div class="orbit"><div class="ring"></div><div class="ring two"></div><img src="profile.jpg" alt="Sabari Meiyappan M" class="hero-img" /></div>
     </div>
   </section>
 
@@ -570,7 +619,7 @@
       </div>
       <div class="card">
         <div class="skill-header">
-          <div class="icon-box"></></div>
+          <div class="icon-box">&lt;/&gt;</div>
           <h3>Web Development</h3>
         </div>
         <div class="pill-wrap">
@@ -789,5 +838,72 @@
       window.location.href = mailto;
     }
   </script>
+
+<script>
+(function(){
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+// 3D rotating globe + stars
+const c=document.getElementById('bg3d'),x=c.getContext('2d');
+let W,H;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const N=innerWidth<780?90:190;
+const globe=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
+const stars=Array.from({length:innerWidth<780?50:120},()=>[Math.random(),Math.random(),Math.random()]);
+function draw(t){
+ x.clearRect(0,0,W,H);
+ for(const s of stars){const y=((s[1]*H-scrollY*s[2]*.25)%H+H)%H;x.fillStyle='rgba(255,255,255,'+(.15+s[2]*.35)+')';x.fillRect(s[0]*W+mx*s[2]*30,y,1.5,1.5)}
+ const R=Math.min(W,H)*.42,cx=W>780?W*.78:W/2,cy=H*.45,a=t*.00018+mx,b=.35+my*.6;
+ const fade=Math.max(.3,1-scrollY/900);
+ const P=globe.map(p=>{let X=p[0]*Math.cos(a)-p[2]*Math.sin(a),Z=p[0]*Math.sin(a)+p[2]*Math.cos(a),Y=p[1]*Math.cos(b)-Z*Math.sin(b);Z=p[1]*Math.sin(b)+Z*Math.cos(b);const k=3/(3+Z);return[cx+X*R*k,cy+Y*R*k,k]});
+ x.lineWidth=.6;
+ for(let i=0;i<N;i++){
+  const p=P[i];
+  x.fillStyle='rgba(249,115,22,'+Math.min(1,(p[2]-.65)*fade)+')';
+  x.beginPath();x.arc(p[0],p[1],p[2]*1.7,0,7);x.fill();
+  for(const j of[i+8,i+13]){if(j<N){x.strokeStyle='rgba(249,115,22,'+.12*fade+')';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(P[j][0],P[j][1]);x.stroke()}}
+ }
+ if(!calm)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+// scroll progress
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{bar.style.transform='scaleX('+scrollY/(document.documentElement.scrollHeight-innerHeight||1)+')'},{passive:true});
+// close mobile menu after tap
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navMenu').classList.remove('open')));
+// photo fallback
+const img=document.querySelector('.hero-img');
+const fallback=()=>{img.onerror=null;img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="240" height="240" fill="#1a1a1a"/><text x="120" y="145" font-size="72" font-family="sans-serif" font-weight="bold" fill="#f97316" text-anchor="middle">SM</text></svg>')};
+img.onerror=fallback;if(img.complete&&!img.naturalWidth)fallback();
+if(calm){document.getElementById('typed').textContent='Data Science Student';return}
+// typing
+const el=document.getElementById('typed'),words=['Data Science Student','Web Developer','Python Programmer','Builder of NEET Mastery'];
+let w=0,n=0,del=false;
+(function type(){const s=words[w];n+=del?-1:1;el.textContent=s.slice(0,n);let ms=del?40:85;
+ if(!del&&n===s.length){del=true;ms=1400}else if(del&&n===0){del=false;w=(w+1)%words.length;ms=300}
+ setTimeout(type,ms)})();
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('show');
+ const num=e.target.querySelector('.stat-num');
+ if(num){const end=parseInt(num.textContent),tail=num.textContent.replace(/[0-9]/g,''),from=end>100?end-30:0,t0=performance.now();
+  (function step(t){const k=Math.max(0,Math.min(1,(t-t0)/1200));num.textContent=Math.round(from+(end-from)*k)+tail;if(k<1)requestAnimationFrame(step)})(t0)}
+}),{threshold:.12});
+document.querySelectorAll('.card,.stat-card,.section-title').forEach((e,i)=>{e.classList.add('reveal');e.style.transitionDelay=(i%4)*70+'ms';io.observe(e);
+ e.addEventListener('transitionend',ev=>{if(ev.propertyName==='translate')e.style.transitionDelay='0ms'})});
+// 3D tilt (mouse only)
+if(fine){
+ document.querySelectorAll('.card:not(:has(form)),.stat-card').forEach(e=>{e.classList.add('tilt');
+  e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect(),px=(v.clientX-r.left)/r.width,py=(v.clientY-r.top)/r.height,m=r.width>500?4:12;
+   e.style.transform='perspective(800px) rotateX('+(.5-py)*m+'deg) rotateY('+(px-.5)*m+'deg) translateY(-4px)';
+   e.style.setProperty('--mx',px*100+'%');e.style.setProperty('--my',py*100+'%')});
+  e.addEventListener('pointerleave',()=>e.style.transform='')});
+}
+const o=document.querySelector('.orbit');
+addEventListener('pointermove',()=>{o.style.transform='rotateY('+mx*24+'deg) rotateX('+-my*24+'deg)'});
+})();
+</script>
 </body>
 </html>
