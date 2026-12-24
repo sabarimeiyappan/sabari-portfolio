@@ -829,13 +829,31 @@ section[id]{scroll-margin-top:62px}
       });
     }
 
-    function handleContact(e) {
+    // Web3Forms access key inga paste pannunga
+    const ACCESS_KEY = 'bc6602d7-fc40-4c2d-bf68-9ee777058598';
+
+    async function handleContact(e) {
       e.preventDefault();
-      const name = document.getElementById('name').value;
-      const subject = document.getElementById('subject').value;
-      const message = document.getElementById('message').value;
-      const mailto = `mailto:sabarimeiyappan594@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Hi Sabari,\n\n' + message + '\n\n— ' + name)}`;
-      window.location.href = mailto;
+      const form = e.target;
+      const btn = form.querySelector('button');
+      const val = id => document.getElementById(id).value;
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: ACCESS_KEY, name: val('name'), email: val('email'), subject: val('subject'), message: val('message') })
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+        form.reset();
+        btn.textContent = 'Message sent ✓';
+      } catch (err) {
+        btn.textContent = 'Not sent. Please email me directly';
+      }
+      setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 4000);
     }
   </script>
 
