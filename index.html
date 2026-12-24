@@ -4,583 +4,790 @@
   <meta name="google-site-verification" content="rYE3IHlBIy1FxRTvlBTTRb3SMPcyS8CQwyhP8Y5Ezs4" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabari Meiyappan M | Integrated M.Tech in CSE with Data Science @ VIT Vellore</title>
-  <meta name="description" content="Sabari Meiyappan M is pursuing an Integrated M.Tech in CSE with Data Science at VIT Vellore. Focused on Python, C, Data Structures, and turning practical ideas into clean, working products." />
+  <title>Sabari Meiyappan M | Integrated M.Tech CSE (Data Science) @ VIT Vellore</title>
+  <meta name="description" content="Sabari Meiyappan M is pursuing an Integrated M.Tech in CSE with Data Science at VIT Vellore. Builder of NEET Mastery, Python/R/Web Developer." />
   <meta name="author" content="Sabari Meiyappan M" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050811;
-      --surface: rgba(15, 23, 42, 0.72);
-      --border: rgba(148, 163, 184, 0.14);
-      --border-hover: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --subtle: #64748b;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
+      --bg: #0a0a0a;
+      --card: #121212;
+      --card-hover: #171717;
+      --border: #222222;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --accent-soft: rgba(249, 115, 22, 0.12);
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --radius: 14px;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.08), transparent 40%),
-        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Sticky Glass Navbar */
-    nav {
+    /* Navbar */
+    header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(5, 8, 17, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-
-    .nav-inner {
-      max-width: 1040px;
+    .nav-wrap {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0.95rem 1.5rem;
+      padding: 14px 20px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
     }
-
     .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
+      font-size: 1.15rem;
     }
-
-    .logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 1.75rem;
-      align-items: center;
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
     }
-
-    .nav-links a {
+    nav { display: flex; gap: 22px; }
+    nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: color 0.2s;
     }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-cta {
-      color: var(--text) !important;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 0.42rem 0.95rem;
+    nav a:hover { color: var(--accent); }
+    .menu-btn {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
       border-radius: 8px;
-      transition: background 0.2s, border-color 0.2s !important;
+      font-size: 1.1rem;
+      cursor: pointer;
     }
 
-    .nav-cta:hover {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--accent);
+    /* Layout Helpers */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 72px 20px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 28px;
     }
 
     /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 3rem;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 40px;
       align-items: center;
-      padding: 5.5rem 0 4.5rem;
+      padding-top: 56px;
+      padding-bottom: 56px;
     }
-
-    .status-pill {
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .social-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 1.35rem;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
-    }
-
-    h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.75rem;
-      color: var(--text);
-    }
-
-    h1 .grad {
-      background: linear-gradient(120deg, var(--accent) 0%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .tagline {
-      font-size: 1.12rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      margin-bottom: 1rem;
-    }
-
-    .bio {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 540px;
-      margin-bottom: 2rem;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .btn-primary {
-      text-decoration: none;
-      background: var(--text);
-      color: #050811;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.7rem 1.45rem;
-      border-radius: 8px;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
+      font-size: 0.92rem;
       text-decoration: none;
-      background: var(--surface);
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
-      font-weight: 500;
-      font-size: 0.9rem;
-      padding: 0.7rem 1.45rem;
-      border-radius: 8px;
-      transition: border-color 0.2s, background 0.2s;
     }
-
-    .btn-secondary:hover {
-      border-color: var(--border-hover);
-      background: rgba(15, 23, 42, 0.95);
-    }
-
-    /* Crisp Portrait Card */
-    .photo-card-wrap {
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-img-wrap {
       display: flex;
       justify-content: center;
     }
-
-    .photo-card {
-      position: relative;
-      width: 285px;
-      padding: 0.65rem;
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.1));
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .photo-frame {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #e8e6e1;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
+    .hero-img {
+      width: 240px;
+      height: 240px;
+      border-radius: 24px;
       object-fit: cover;
-      object-position: center 15%;
-      display: block;
-      image-rendering: -webkit-optimize-contrast;
+      border: 2px solid var(--border);
+      box-shadow: 0 0 0 8px var(--accent-soft);
     }
 
-    .photo-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0.25rem 0.15rem;
-      font-size: 0.78rem;
-      color: var(--muted);
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
     }
-
-    .photo-caption strong {
-      color: var(--text);
-      font-weight: 600;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s, background 0.2s;
     }
-
-    /* Sections */
-    section {
-      padding: 3.5rem 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-head {
-      margin-bottom: 1.75rem;
-    }
-
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+    .card:hover { border-color: rgba(249, 115, 22, 0.45); background: var(--card-hover); }
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
       color: var(--accent);
-      margin-bottom: 0.35rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
     }
-
-    h2 {
+    .card-label {
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+    }
+    .stat-num {
+      color: var(--accent);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
+      font-weight: 800;
     }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .live-link {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.24rem 0.65rem;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: background 0.2s;
-    }
-
-    .live-link:hover { background: rgba(56, 189, 248, 0.22); }
-
-    .meta {
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 0.75rem;
-    }
-
-    .card p {
-      font-size: 0.91rem;
-      color: #cbd5e1;
-      margin-bottom: 1rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .tag {
-      font-size: 0.75rem;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      padding: 0.22rem 0.62rem;
-      border-radius: 6px;
-    }
+    .stat-label { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
 
     /* Skills */
     .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .skill-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .skill-header .icon-box { margin-bottom: 0; }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      color: #e5e5e5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      border-left: 2px solid var(--border);
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin: 6px 0 10px;
+    }
+    .meta { color: var(--muted); font-size: 0.82rem; margin-bottom: 10px; }
+
+    /* Projects */
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 8px;
+      margin-bottom: 24px;
     }
-
-    .skill {
-      background: var(--surface);
+    .filter-btn {
+      background: var(--card);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.5rem 1rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: border-color 0.2s;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
     }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .project-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .project-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .project-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .project-actions .btn { padding: 9px 16px; font-size: 0.85rem; }
 
-    .skill:hover { border-color: var(--border-hover); }
+    /* Certifications */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .cert-date { color: var(--accent); font-size: 0.78rem; font-weight: 600; margin-bottom: 6px; }
+    .cert-issuer { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
 
-    .skill span {
-      color: var(--subtle);
-      font-size: 0.78rem;
-      margin-left: 0.25rem;
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%;
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    .contact-info-list { display: flex; flex-direction: column; gap: 14px; }
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .info-card .icon-box { margin-bottom: 0; flex-shrink: 0; }
+    .info-card small { color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .info-card div.val { font-size: 0.92rem; font-weight: 600; word-break: break-all; }
+    .avail-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f97316;
+      margin-right: 6px;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2.5rem 0 3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      color: var(--subtle);
-      font-size: 0.86rem;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.25rem;
-    }
-
-    footer a {
+      padding: 40px 20px;
       color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
+      font-size: 0.88rem;
     }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
 
-    footer a:hover { color: var(--accent); }
+    /* Scroll to top */
+    .scroll-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+      transition: transform 0.2s;
+    }
+    .scroll-top:hover { transform: translateY(-2px); }
 
-    @media (max-width: 768px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 3rem 0;
-        gap: 2.25rem;
+    /* Responsive */
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .hero-img-wrap { order: -1; justify-content: flex-start; }
+      .hero-img { width: 150px; height: 150px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 61px;
+        left: 0;
+        right: 0;
+        background: #0d0d0d;
+        flex-direction: column;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border);
       }
-      .photo-card-wrap { order: -1; }
-      .photo-card { width: 235px; }
-      .bio { margin: 0 auto 1.75rem; }
-      .btn-group { justify-content: center; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      footer { flex-direction: column; text-align: center; }
+      nav.open { display: flex; }
+      .menu-btn { display: block; }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="logo">Sabari<span>.</span></a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="logo">
+        <span class="logo-badge">S</span>
+        Sabari
+      </a>
+      <nav id="navMenu">
+        <a href="#about">About</a>
         <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#certifications">Certifications</a>
-        <a href="mailto:sabarimeiyappan594@gmail.com" class="nav-cta">Reach Out</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" onclick="document.getElementById('navMenu').classList.toggle('open')" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="container hero">
+    <div>
+      <div class="eyebrow">Welcome to my portfolio</div>
+      <h1>Hi, I'm <span>Sabari Meiyappan M</span></h1>
+      <p>Integrated M.Tech CSE (Data Science) student at VIT Vellore. Passionate about building practical web products, data-driven solutions, and AI-powered tools like <strong>NEET Mastery</strong>.</p>
+      <div class="social-row">
+        <span class="social-label">Connect</span>
+        <a class="icon-btn" href="https://github.com/sabarimeiyappan" target="_blank" rel="noopener" title="GitHub">GH</a>
+        <a class="icon-btn" href="https://linkedin.com/in/sabari-meiyappan-m" target="_blank" rel="noopener" title="LinkedIn">in</a>
+        <a class="icon-btn" href="mailto:sabarimeiyappan594@gmail.com" title="Email">@</a>
+      </div>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
       </div>
     </div>
-  </nav>
+    <div class="hero-img-wrap">
+      <img src="profile.jpg" alt="Sabari Meiyappan M" class="hero-img" />
+    </div>
+  </section>
 
-  <div class="container">
-    <header class="hero">
+  <!-- About -->
+  <section id="about" class="container">
+    <div class="eyebrow">Who I am</div>
+    <h2 class="section-title">About Me</h2>
+    <p style="color: var(--muted); max-width: 760px;">
+      I'm an Integrated M.Tech <strong style="color: var(--text);">Computer Science & Engineering (Data Science)</strong> student at Vellore Institute of Technology (VIT), Vellore. My focus is on building real-world software, mastering core CS fundamentals (Python, C, DSA), and turning ideas into live deployed applications.
+    </p>
+
+    <div class="about-grid">
+      <div class="card">
+        <div class="icon-box">🎓</div>
+        <div class="card-label">Education</div>
+        <h3>Int. M.Tech CSE (Data Science)</h3>
+        <div class="meta" style="margin-bottom:0;">VIT Vellore</div>
+      </div>
+      <div class="card">
+        <div class="icon-box">🎯</div>
+        <div class="card-label">Focus</div>
+        <h3>Data Science & Web Dev</h3>
+        <div class="meta" style="margin-bottom:0;">Python, R, React, AI Tools</div>
+      </div>
+      <div class="card">
+        <div class="icon-box">💼</div>
+        <div class="card-label">Current Goal</div>
+        <h3>SWE / Data Scientist</h3>
+        <div class="meta" style="margin-bottom:0;">Product-based Tech Companies</div>
+      </div>
+      <div class="card">
+        <div class="icon-box">📍</div>
+        <div class="card-label">Location</div>
+        <h3>Vellore, Tamil Nadu</h3>
+        <div class="meta" style="margin-bottom:0;">India</div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">1+</div>
+        <div class="stat-label">Live Products</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2026</div>
+        <div class="stat-label">Active Builder</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="container">
+    <div class="eyebrow">Technical stack</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="card">
+        <div class="skill-header">
+          <div class="icon-box">📊</div>
+          <h3>Programming & Data Science</h3>
+        </div>
+        <div class="pill-wrap">
+          <span class="pill">Python</span>
+          <span class="pill">C</span>
+          <span class="pill">R</span>
+          <span class="pill">Statistics</span>
+          <span class="pill">DSA (Learning)</span>
+          <span class="pill">GNU Octave</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="skill-header">
+          <div class="icon-box"></></div>
+          <h3>Web Development</h3>
+        </div>
+        <div class="pill-wrap">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">React</span>
+          <span class="pill">Vite</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="skill-header">
+          <div class="icon-box">⚡</div>
+          <h3>Backend, Cloud & Tools</h3>
+        </div>
+        <div class="pill-wrap">
+          <span class="pill">Firebase</span>
+          <span class="pill">Firestore</span>
+          <span class="pill">Supabase</span>
+          <span class="pill">Vercel</span>
+          <span class="pill">Git & GitHub</span>
+          <span class="pill">Logisim</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience / Leadership -->
+  <section id="experience" class="container">
+    <div class="eyebrow">Work & leadership</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item card">
+        <h3>Concept & Strategy Development Head</h3>
+        <div style="color: var(--accent); font-weight: 700; font-size: 0.9rem;">Team Nirmaan Bharat — NEC 2026 (E-Cell, IIT Bombay)</div>
+        <span class="badge">Leadership</span>
+        <div class="meta">📅 August 2026 – September 2026 · Remote / VIT Vellore</div>
+        <p style="color: var(--muted); font-size: 0.9rem;">Led concept ideation and strategic planning for the National Entrepreneurship Challenge 2026, advancing to Round 2 among competing student teams.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container">
+    <div class="eyebrow">What I've built</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
+      <button class="filter-btn" onclick="filterProjects('web', this)">Web Development</button>
+      <button class="filter-btn" onclick="filterProjects('edtech', this)">EdTech</button>
+    </div>
+    <div class="projects-grid">
+      <div class="card project-card" data-category="web edtech">
+        <div class="card-label">Live Web Application</div>
+        <h3>NEET Mastery — CBT Mock Test Platform</h3>
+        <p>Built and deployed a Computer-Based Testing (CBT) web application for NEET aspirants featuring NCERT-based MCQs, +4/-1 exam marking, OMR analytics, Firebase Auth, and an admin terminal.</p>
+        <div class="pill-wrap">
+          <span class="pill">React</span>
+          <span class="pill">Vite</span>
+          <span class="pill">Firebase</span>
+          <span class="pill">Firestore</span>
+          <span class="pill">Vercel</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://neet-mastery-67wk.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary">Live Demo ↗</a>
+          <a href="https://github.com/sabarimeiyappan" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card project-card" data-category="web">
+        <div class="card-label">Personal Website</div>
+        <h3>Personal Portfolio</h3>
+        <p>Responsive, SEO-verified developer portfolio built with semantic HTML, modern CSS, and clean dark/orange UI, deployed on Vercel and connected with Google Search Console.</p>
+        <div class="pill-wrap">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Vercel</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://sabari-meiyappan-m.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">Live Demo ↗</a>
+          <a href="https://github.com/sabarimeiyappan/sabari-portfolio" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="container">
+    <div class="eyebrow">Credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid">
+      <div class="card">
+        <div class="cert-date">📅 December 2026</div>
+        <h3>Google AI Essentials</h3>
+        <div class="cert-issuer">Google · Coursera</div>
+        <div class="pill-wrap"><span class="pill">AI Foundations</span><span class="pill">Prompting</span></div>
+      </div>
+      <div class="card">
+        <div class="cert-date">📅 December 2026</div>
+        <h3>Introduction to AI</h3>
+        <div class="cert-issuer">Google · Coursera</div>
+        <div class="pill-wrap"><span class="pill">Artificial Intelligence</span></div>
+      </div>
+      <div class="card">
+        <div class="cert-date">📅 December 2026</div>
+        <h3>Crash Course on Python</h3>
+        <div class="cert-issuer">Google · Coursera</div>
+        <div class="pill-wrap"><span class="pill">Python</span><span class="pill">Automation</span></div>
+      </div>
+      <div class="card">
+        <div class="cert-date">📅 December 2026</div>
+        <h3>Statistics for Data Science using R</h3>
+        <div class="cert-issuer">School of Advanced Sciences, VIT Vellore</div>
+        <div class="pill-wrap"><span class="pill">R Programming</span><span class="pill">Statistics</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <div class="eyebrow">Get in touch</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div class="card">
+        <h3 style="margin-bottom: 18px;">Send a Message</h3>
+        <form onsubmit="handleContact(event)">
+          <label for="name">Name *</label>
+          <input id="name" type="text" placeholder="Your full name" required />
+          <label for="email">Email *</label>
+          <input id="email" type="email" placeholder="your@email.com" required />
+          <label for="subject">Subject *</label>
+          <input id="subject" type="text" placeholder="What's this about?" required />
+          <label for="message">Message *</label>
+          <textarea id="message" rows="4" placeholder="Tell me about your project, opportunity, or idea..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message →</button>
+        </form>
+      </div>
+
+      <div class="contact-info-list">
+        <a href="mailto:sabarimeiyappan594@gmail.com" class="card info-card">
+          <div class="icon-box">✉</div>
+          <div>
+            <small>Email</small>
+            <div class="val">sabarimeiyappan594@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/sabari-meiyappan-m" target="_blank" rel="noopener" class="card info-card">
+          <div class="icon-box">in</div>
+          <div>
+            <small>LinkedIn</small>
+            <div class="val">Sabari Meiyappan M</div>
+          </div>
+        </a>
+        <a href="https://github.com/sabarimeiyappan" target="_blank" rel="noopener" class="card info-card">
+          <div class="icon-box">GH</div>
+          <div>
+            <small>GitHub</small>
+            <div class="val">github.com/sabarimeiyappan</div>
+          </div>
+        </a>
+        <div class="card">
+          <div style="font-weight: 700; color: var(--accent); margin-bottom: 6px;">
+            <span class="avail-dot"></span>Available for Opportunities
+          </div>
+          <p style="color: var(--muted); font-size: 0.88rem;">Open to collaborations, hackathons, internships, and exciting software or data science projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
       <div>
-        <div class="status-pill">
-          <span class="dot"></span>
-          Integrated M.Tech in CSE with Data Science • VIT Vellore
+        <div class="logo" style="margin-bottom: 8px;">
+          <span class="logo-badge">S</span>
+          SABARI MEIYAPPAN M
         </div>
-        <h1>Sabari <span class="grad">Meiyappan M</span></h1>
-        <p class="tagline">Data Science & Problem-Solving Enthusiast</p>
-        <p class="bio">
-          Pursuing an Integrated M.Tech in CSE with Data Science at VIT Vellore. Focused on building strong foundations in Python, C, and Data Structures while turning practical ideas into clean, working products.
-        </p>
-        <div class="btn-group">
-          <a href="#projects" class="btn-primary">View Projects</a>
-          <a href="https://www.linkedin.com/in/sabari-meiyappan-m" target="_blank" rel="noopener" class="btn-secondary">Connect on LinkedIn</a>
-        </div>
+        <p style="max-width: 340px;">Building practical solutions with data science, Python, and modern web technologies at VIT Vellore.</p>
       </div>
-
-      <div class="photo-card-wrap">
-        <div class="photo-card">
-          <div class="photo-frame">
-            <img src="profile.jpg" alt="Sabari Meiyappan M" />
-          </div>
-          <div class="photo-caption">
-            <strong>VIT Vellore</strong>
-            <span>2026 – Present</span>
-          </div>
+      <div>
+        <div class="eyebrow">Navigation</div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
       </div>
-    </header>
+    </div>
+    <div style="max-width: 1080px; margin: 24px auto 0; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.8rem;">
+      © 2026 Sabari Meiyappan M. All rights reserved.
+    </div>
+  </footer>
 
-    <section id="projects">
-      <div class="section-head">
-        <div class="section-label">Selected Work</div>
-        <h2>Projects & Leadership</h2>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <h3>NEET Mastery</h3>
-              <a href="https://neet-mastery-67wk.vercel.app" target="_blank" rel="noopener" class="live-link">Live App ↗</a>
-            </div>
-            <div class="meta">React • Vite • Firebase • Vercel</div>
-            <p>
-              Computer-based mock test platform for NEET aspirants featuring NCERT-based questions, OMR-style analytics, and user authentication. Focused on clean usability and real-world problem solving.
-            </p>
-          </div>
-          <div class="tags">
-            <span class="tag">EdTech</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">Vercel</span>
-          </div>
-        </div>
+  <button class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top">↑</button>
 
-        <div class="card">
-          <div>
-            <div class="card-top">
-              <h3>National Entrepreneurship Challenge 2026</h3>
-            </div>
-            <div class="meta">Team Nirmaan Bharat • E-Cell, IIT Bombay</div>
-            <p>
-              Served as Concept & Strategy Development Head, contributing to idea formulation and planning as the team advanced to Round 2 of the national challenge.
-            </p>
-          </div>
-          <div class="tags">
-            <span class="tag">Strategy</span>
-            <span class="tag">Leadership</span>
-            <span class="tag">NEC 2026</span>
-          </div>
-        </div>
-      </div>
-    </section>
+  <script>
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cats = card.dataset.category || '';
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'block' : 'none';
+      });
+    }
 
-    <section id="skills">
-      <div class="section-head">
-        <div class="section-label">Core Stack</div>
-        <h2>Skills & Tools</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skill">Python</div>
-        <div class="skill">C</div>
-        <div class="skill">R <span>Statistics</span></div>
-        <div class="skill">Data Structures <span>Learning</span></div>
-        <div class="skill">Git & GitHub</div>
-        <div class="skill">Firebase</div>
-        <div class="skill">Vercel</div>
-      </div>
-    </section>
-
-    <section id="certifications">
-      <div class="section-head">
-        <div class="section-label">Credentials</div>
-        <h2>Certifications</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <h3>Google AI Essentials</h3>
-            <div class="meta">Coursera • 2026</div>
-            <p>Foundational coursework on using Artificial Intelligence tools effectively and responsibly.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <h3>Crash Course on Python</h3>
-            <div class="meta">Google • Coursera • 2026</div>
-            <p>Core Python programming basics including loops, functions, and data structures.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <h3>Statistics for Data Science using R</h3>
-            <div class="meta">VIT Vellore • Dec 2026</div>
-            <p>Value Added Program (VAC2512) by the Department of Mathematics, School of Advanced Sciences.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>© 2026 Sabari Meiyappan M</p>
-      <div class="footer-links">
-        <a href="mailto:sabarimeiyappan594@gmail.com">sabarimeiyappan594@gmail.com</a>
-        <a href="https://www.linkedin.com/in/sabari-meiyappan-m" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://neet-mastery-67wk.vercel.app" target="_blank" rel="noopener">NEET Mastery</a>
-      </div>
-    </footer>
-  </div>
-
+    function handleContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      const mailto = `mailto:sabarimeiyappan594@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Hi Sabari,\n\n' + message + '\n\n— ' + name)}`;
+      window.location.href = mailto;
+    }
+  </script>
 </body>
 </html>
